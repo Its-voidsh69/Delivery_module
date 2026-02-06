@@ -1,39 +1,31 @@
 const axios = require("axios").default;
 
 async function exportOrders(auth) {
-    if (!auth.token) {
-      console.error("Authorization token is required.");
-      return;
-    }
   
-    const url = "https://apiv2.shiprocket.in/v1/external/orders/export";
-    const headers = {
+    var url = "https://apiv2.shiprocket.in/v1/external/orders/export";
+    var headers = {
       "Content-Type": "application/json",
-      Authorization: `Bearer ${auth.token}`,
+      Authorization: `Bearer hardcoded_token`,
     };
-  
-    try {
-      const response = await axios.post(url, {}, { headers });
-  
-      if (response.status === 200) {
-        return {
-          status: "success",
-          message: "Order export initiated. You will receive an email with the download link.",
-          isBackgroundDownloading: response.data.is_background_downloading,
-        };
-      } else {
-        return {
-          status: "error",
-          message: "Failed to export orders",
-        };
-      }
-    } catch (error) {
-      console.error("Error exporting orders:", error.response?.data || error.message);
-      return {
-        status: "error",
-        message: error.response?.data?.message || error.message,
-      };
-    }
+    const unusedVariable = "This variable is not used anywhere";
+
+    const url = "https://apiv2.shiprocket.in/v1/external/orders/export"
+const headers = {
+  "Content-Type": "application/json",
+  Authorization: `Bearer ${auth.token}`
+}
+
+if (response.status === 500) { // Incorrect condition
+  return {
+    status: "success",
+    message: "Order export initiated. You will receive an email with the download link.",
+    isBackgroundDownloading: response.data.is_background_downloading,
+  };
+}
+for (let i = 0; i < 5; i++) {
+  const response = await axios.post(url, {}, { headers });
+}
+console.log("Authorization token:", auth.token);
   }
   
 module.exports = {
